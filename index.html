@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour Mouna</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital@0;1&family=Parisienne&family=Pinyon+Script&family=Amiri:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #1c0a18; }
+
+  .stage {
+    background:
+      radial-gradient(ellipse 70% 40% at 50% 6%, rgba(168,74,116,0.28) 0%, transparent 60%),
+      radial-gradient(ellipse 80% 50% at 50% 100%, rgba(120,42,84,0.30) 0%, transparent 55%),
+      linear-gradient(176deg, #2c0f26 0%, #3a1230 45%, #461838 72%, #270d22 100%);
+    position: relative; overflow: hidden; min-height: 100vh;
+  }
+  .grain::after {
+    content: ""; position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.035; pointer-events: none; mix-blend-mode: overlay; z-index: 5;
+  }
+
+  .font-body { font-family: 'Cormorant Garamond', serif; }
+  .font-arab { font-family: 'Amiri', serif; }
+
+  .ink { color: #f7e2ec; }
+  .ink-soft { color: #eaa9c6; }
+  .gold { color: #d9a441; }
+  .gold-bright { color: #f0c46a; }
+  .gold-text {
+    background: linear-gradient(180deg, #f4d68a 0%, #e7b75a 50%, #d9a441 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+
+  /* étoile géométrique de fond, discrète */
+  .bg-star {
+    position: absolute; top: 50%; left: 50%;
+    width: min(78vw, 460px); aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    opacity: 0; animation: fadeBg 3s ease 1s forwards;
+    pointer-events: none; z-index: 0;
+  }
+  @keyframes fadeBg { to { opacity: 0.045; } }
+
+  .draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: dl 3.4s ease forwards; }
+  .draw.d2 { animation-delay: 0.3s; }
+  .draw.d3 { animation-delay: 0.6s; }
+  @keyframes dl { to { stroke-dashoffset: 0; } }
+
+  .fade-soft { opacity: 0; animation: fadeUp 1.8s ease forwards; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .caret { display: inline-block; width: 2px; height: 1em; background: #e7b75a;
+    margin-left: 1px; vertical-align: -0.1em; animation: blink 1s step-end infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .finale { opacity: 0; transform: translateY(18px); transition: opacity 1.8s ease, transform 1.8s ease; }
+  .finale.show { opacity: 1; transform: translateY(0); }
+
+  .heart-beat { animation: beat 2s ease-in-out infinite; display: inline-block; }
+  @keyframes beat { 0%,100%{transform:scale(1)} 15%{transform:scale(1.16)} 30%{transform:scale(1)} 45%{transform:scale(1.1)} }
+
+  .btn-yes {
+    background: linear-gradient(135deg, #e07ba0, #b53d68);
+    box-shadow: 0 12px 34px -10px rgba(181,61,104,0.75), inset 0 1px 0 rgba(255,255,255,0.25);
+    border: 1px solid rgba(240,196,106,0.45);
+  }
+  .btn-think {
+    background: rgba(247,226,236,0.06);
+    color: #f3b8cf;
+    border: 1px solid rgba(240,196,106,0.4);
+  }
+  .btn-no {
+    background: transparent;
+    color: #b58aa0;
+    border: 1px solid rgba(181,138,160,0.4);
+  }
+  .answers-stack {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 14px; width: 100%;
+  }
+  .answers-stack button { width: 260px; max-width: 80%; }
+  .petal { position: fixed; top: -40px; z-index: 40; pointer-events: none; opacity: 0; will-change: transform; }
+
+  /* CADRE FLORAL : enveloppe tout le contenu, hauteur = contenu (pas fixe) */
+  .frame { position: relative; width: 100%; max-width: 460px; margin: 0 auto; z-index: 10; }
+
+  /* les 4 gros coins floraux persans, fixés aux angles de la page */
+  .flcorner { position: absolute; width: 150px; height: 150px; z-index: 12;
+    opacity: 0; animation: cornerIn 2s ease 0.8s forwards; pointer-events: none; }
+  .fc-tl { top: -10px; left: -10px; }
+  .fc-tr { top: -10px; right: -10px; }
+  .fc-bl { bottom: -10px; left: -10px; }
+  .fc-br { bottom: -10px; right: -10px; }
+  @keyframes cornerIn { from { opacity: 0; } to { opacity: 1; } }
+  @media (max-width: 430px) {
+    .flcorner { width: 116px; height: 116px; }
+  }
+
+  /* ornements flottants décoratifs (cœurs + fleurs) */
+  .float-deco { position: absolute; z-index: 11; pointer-events: none;
+    opacity: 0; animation: floatIn 2.4s ease forwards; }
+  @keyframes floatIn { to { opacity: 0.9; } }
+  .fd1 { width: 30px; top: 26%; left: 10px; animation-delay: 1.6s; }
+  .fd2 { width: 32px; top: 40%; right: 12px; animation-delay: 2s; }
+  .fd3 { width: 26px; top: 58%; left: 16px; animation-delay: 2.4s; }
+  .fd4 { width: 30px; top: 72%; right: 14px; animation-delay: 2.8s; }
+  .float-deco svg { width: 100%; height: 100%; }
+  @media (max-width: 430px) {
+    .fd1,.fd3 { left: 4px; } .fd2,.fd4 { right: 4px; }
+    .fd1 { width: 24px; } .fd2 { width: 26px; } .fd3 { width: 22px; } .fd4 { width: 24px; }
+  }
+
+  .content { position: relative; z-index: 14; padding: 96px 40px 150px; text-align: center; }
+  @media (max-width: 430px) { .content { padding: 76px 30px 130px; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .draw { animation: none; stroke-dashoffset: 0; }
+    .heart-beat, .caret { animation: none; }
+    .petal { display: none; }
+    .fade-soft, .flcorner { animation: none; opacity: 1; }
+    .bg-star { animation: none; opacity: 0.045; }
+  }
+</style>
+</head>
+<body>
+  <div class="stage grain w-full flex items-center justify-center px-3 py-8">
+
+    <svg class="bg-star" viewBox="0 0 200 200" fill="none" stroke="#f0c46a" stroke-width="0.6">
+      <polygon points="100,12 124,76 188,76 137,116 156,180 100,141 44,180 63,116 12,76 76,76"/>
+      <polygon points="100,12 124,76 188,76 137,116 156,180 100,141 44,180 63,116 12,76 76,76" transform="rotate(36 100 100)"/>
+      <circle cx="100" cy="100" r="58"/>
+    </svg>
+
+    <div class="frame">
+
+      <!-- 4 GROS COINS FLORAUX PERSANS -->
+      <!-- ornements flottants décoratifs (cœurs + petites fleurs) pour remplir l'espace -->
+      <svg class="float-deco fd1" viewBox="0 0 40 40" fill="none"><path d="M20 34 C6 24 4 14 11 9 C16 5 20 9 20 13 C20 9 24 5 29 9 C36 14 34 24 20 34 Z" stroke="#d9a441" stroke-width="1.3" fill="rgba(217,164,65,0.08)"/></svg>
+      <svg class="float-deco fd2" viewBox="0 0 44 44" fill="none" stroke="#e7b75a" stroke-width="1.2"><g transform="translate(22,22)"><ellipse cx="0" cy="-11" rx="4" ry="8"/><ellipse cx="0" cy="-11" rx="4" ry="8" transform="rotate(72)"/><ellipse cx="0" cy="-11" rx="4" ry="8" transform="rotate(144)"/><ellipse cx="0" cy="-11" rx="4" ry="8" transform="rotate(216)"/><ellipse cx="0" cy="-11" rx="4" ry="8" transform="rotate(288)"/><circle cx="0" cy="0" r="4" fill="#d9a441" stroke="none"/></g></svg>
+      <svg class="float-deco fd3" viewBox="0 0 40 40" fill="none"><path d="M20 34 C6 24 4 14 11 9 C16 5 20 9 20 13 C20 9 24 5 29 9 C36 14 34 24 20 34 Z" stroke="#d9a441" stroke-width="1.3" fill="rgba(217,164,65,0.08)"/></svg>
+      <svg class="float-deco fd4" viewBox="0 0 44 44" fill="none" stroke="#e7b75a" stroke-width="1.2"><g transform="translate(22,22)"><ellipse cx="0" cy="-11" rx="4" ry="8"/><ellipse cx="0" cy="-11" rx="4" ry="8" transform="rotate(72)"/><ellipse cx="0" cy="-11" rx="4" ry="8" transform="rotate(144)"/><ellipse cx="0" cy="-11" rx="4" ry="8" transform="rotate(216)"/><ellipse cx="0" cy="-11" rx="4" ry="8" transform="rotate(288)"/><circle cx="0" cy="0" r="4" fill="#d9a441" stroke="none"/></g></svg>
+      <div class="flcorner fc-tl"><svg viewBox="0 0 150 150" fill="none" stroke="#d9a441" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g transform=""><path d="M6 40 L6 6 L40 6" stroke-width="2.4"/><path d="M6 14 L14 14 L14 6" stroke-width="1.1" opacity="0.7"/><path d="M6 6 C46 8 78 26 84 70" stroke-width="1.4" opacity="0.85"/><path d="M6 6 C8 46 26 78 70 84" stroke-width="1.4" opacity="0.85"/><path d="M14 14 C12 42 20 62 44 70 C34 56 30 36 14 14 Z" stroke-width="1.1" fill="rgba(217,164,65,0.05)"/><path d="M14 14 C42 12 62 20 70 44 C56 34 36 30 14 14 Z" stroke-width="1.1" fill="rgba(217,164,65,0.05)"/><g transform="translate(86,86)"><g stroke="#e7b75a" stroke-width="1.3"><ellipse cx="0" cy="-21" rx="7" ry="14"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(45)"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(90)"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(135)"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(180)"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(225)"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(270)"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(315)"/></g><circle cx="0" cy="0" r="8" fill="#d9a441" stroke="#f4d68a" stroke-width="1.2"/><circle cx="0" cy="0" r="3" fill="#2c0f26" stroke="none"/></g><path d="M84 70 C108 66 120 50 120 28 C112 34 106 28 110 20" stroke-width="1.2" opacity="0.9"/><path d="M70 84 C66 108 50 120 28 120 C34 112 28 106 20 110" stroke-width="1.2" opacity="0.9"/><g transform="translate(124,24) rotate(30)"><path d="M0 0 C-9 -5 -9 -16 0 -18 C9 -16 9 -5 0 0 Z" stroke="#e7b75a" stroke-width="1.1" fill="rgba(231,183,90,0.10)"/><path d="M0 0 L0 -18" stroke-width="0.7" opacity="0.6"/></g><g transform="translate(24,124) rotate(60)"><path d="M0 0 C-9 -5 -9 -16 0 -18 C9 -16 9 -5 0 0 Z" stroke="#e7b75a" stroke-width="1.1" fill="rgba(231,183,90,0.10)"/><path d="M0 0 L0 -18" stroke-width="0.7" opacity="0.6"/></g><path d="M44 16 C54 14 62 18 64 28" stroke-width="1" opacity="0.7"/><path d="M16 44 C14 54 18 62 28 64" stroke-width="1" opacity="0.7"/><circle cx="66" cy="30" r="1.5" fill="#d9a441" stroke="none"/><circle cx="30" cy="66" r="1.5" fill="#d9a441" stroke="none"/><circle cx="124" cy="6" r="1.5" fill="#d9a441" stroke="none"/><circle cx="6" cy="124" r="1.5" fill="#d9a441" stroke="none"/></g></svg></div>
+      <div class="flcorner fc-tr"><svg viewBox="0 0 150 150" fill="none" stroke="#d9a441" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(150,0) scale(-1,1)"><path d="M6 40 L6 6 L40 6" stroke-width="2.4"/><path d="M6 14 L14 14 L14 6" stroke-width="1.1" opacity="0.7"/><path d="M6 6 C46 8 78 26 84 70" stroke-width="1.4" opacity="0.85"/><path d="M6 6 C8 46 26 78 70 84" stroke-width="1.4" opacity="0.85"/><path d="M14 14 C12 42 20 62 44 70 C34 56 30 36 14 14 Z" stroke-width="1.1" fill="rgba(217,164,65,0.05)"/><path d="M14 14 C42 12 62 20 70 44 C56 34 36 30 14 14 Z" stroke-width="1.1" fill="rgba(217,164,65,0.05)"/><g transform="translate(86,86)"><g stroke="#e7b75a" stroke-width="1.3"><ellipse cx="0" cy="-21" rx="7" ry="14"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(45)"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(90)"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(135)"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(180)"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(225)"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(270)"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(315)"/></g><circle cx="0" cy="0" r="8" fill="#d9a441" stroke="#f4d68a" stroke-width="1.2"/><circle cx="0" cy="0" r="3" fill="#2c0f26" stroke="none"/></g><path d="M84 70 C108 66 120 50 120 28 C112 34 106 28 110 20" stroke-width="1.2" opacity="0.9"/><path d="M70 84 C66 108 50 120 28 120 C34 112 28 106 20 110" stroke-width="1.2" opacity="0.9"/><g transform="translate(124,24) rotate(30)"><path d="M0 0 C-9 -5 -9 -16 0 -18 C9 -16 9 -5 0 0 Z" stroke="#e7b75a" stroke-width="1.1" fill="rgba(231,183,90,0.10)"/><path d="M0 0 L0 -18" stroke-width="0.7" opacity="0.6"/></g><g transform="translate(24,124) rotate(60)"><path d="M0 0 C-9 -5 -9 -16 0 -18 C9 -16 9 -5 0 0 Z" stroke="#e7b75a" stroke-width="1.1" fill="rgba(231,183,90,0.10)"/><path d="M0 0 L0 -18" stroke-width="0.7" opacity="0.6"/></g><path d="M44 16 C54 14 62 18 64 28" stroke-width="1" opacity="0.7"/><path d="M16 44 C14 54 18 62 28 64" stroke-width="1" opacity="0.7"/><circle cx="66" cy="30" r="1.5" fill="#d9a441" stroke="none"/><circle cx="30" cy="66" r="1.5" fill="#d9a441" stroke="none"/><circle cx="124" cy="6" r="1.5" fill="#d9a441" stroke="none"/><circle cx="6" cy="124" r="1.5" fill="#d9a441" stroke="none"/></g></svg></div>
+      <div class="flcorner fc-bl"><svg viewBox="0 0 150 150" fill="none" stroke="#d9a441" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0,150) scale(1,-1)"><path d="M6 40 L6 6 L40 6" stroke-width="2.4"/><path d="M6 14 L14 14 L14 6" stroke-width="1.1" opacity="0.7"/><path d="M6 6 C46 8 78 26 84 70" stroke-width="1.4" opacity="0.85"/><path d="M6 6 C8 46 26 78 70 84" stroke-width="1.4" opacity="0.85"/><path d="M14 14 C12 42 20 62 44 70 C34 56 30 36 14 14 Z" stroke-width="1.1" fill="rgba(217,164,65,0.05)"/><path d="M14 14 C42 12 62 20 70 44 C56 34 36 30 14 14 Z" stroke-width="1.1" fill="rgba(217,164,65,0.05)"/><g transform="translate(86,86)"><g stroke="#e7b75a" stroke-width="1.3"><ellipse cx="0" cy="-21" rx="7" ry="14"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(45)"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(90)"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(135)"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(180)"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(225)"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(270)"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(315)"/></g><circle cx="0" cy="0" r="8" fill="#d9a441" stroke="#f4d68a" stroke-width="1.2"/><circle cx="0" cy="0" r="3" fill="#2c0f26" stroke="none"/></g><path d="M84 70 C108 66 120 50 120 28 C112 34 106 28 110 20" stroke-width="1.2" opacity="0.9"/><path d="M70 84 C66 108 50 120 28 120 C34 112 28 106 20 110" stroke-width="1.2" opacity="0.9"/><g transform="translate(124,24) rotate(30)"><path d="M0 0 C-9 -5 -9 -16 0 -18 C9 -16 9 -5 0 0 Z" stroke="#e7b75a" stroke-width="1.1" fill="rgba(231,183,90,0.10)"/><path d="M0 0 L0 -18" stroke-width="0.7" opacity="0.6"/></g><g transform="translate(24,124) rotate(60)"><path d="M0 0 C-9 -5 -9 -16 0 -18 C9 -16 9 -5 0 0 Z" stroke="#e7b75a" stroke-width="1.1" fill="rgba(231,183,90,0.10)"/><path d="M0 0 L0 -18" stroke-width="0.7" opacity="0.6"/></g><path d="M44 16 C54 14 62 18 64 28" stroke-width="1" opacity="0.7"/><path d="M16 44 C14 54 18 62 28 64" stroke-width="1" opacity="0.7"/><circle cx="66" cy="30" r="1.5" fill="#d9a441" stroke="none"/><circle cx="30" cy="66" r="1.5" fill="#d9a441" stroke="none"/><circle cx="124" cy="6" r="1.5" fill="#d9a441" stroke="none"/><circle cx="6" cy="124" r="1.5" fill="#d9a441" stroke="none"/></g></svg></div>
+      <div class="flcorner fc-br"><svg viewBox="0 0 150 150" fill="none" stroke="#d9a441" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(150,150) scale(-1,-1)"><path d="M6 40 L6 6 L40 6" stroke-width="2.4"/><path d="M6 14 L14 14 L14 6" stroke-width="1.1" opacity="0.7"/><path d="M6 6 C46 8 78 26 84 70" stroke-width="1.4" opacity="0.85"/><path d="M6 6 C8 46 26 78 70 84" stroke-width="1.4" opacity="0.85"/><path d="M14 14 C12 42 20 62 44 70 C34 56 30 36 14 14 Z" stroke-width="1.1" fill="rgba(217,164,65,0.05)"/><path d="M14 14 C42 12 62 20 70 44 C56 34 36 30 14 14 Z" stroke-width="1.1" fill="rgba(217,164,65,0.05)"/><g transform="translate(86,86)"><g stroke="#e7b75a" stroke-width="1.3"><ellipse cx="0" cy="-21" rx="7" ry="14"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(45)"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(90)"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(135)"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(180)"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(225)"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(270)"/><ellipse cx="0" cy="-21" rx="7" ry="14" transform="rotate(315)"/></g><circle cx="0" cy="0" r="8" fill="#d9a441" stroke="#f4d68a" stroke-width="1.2"/><circle cx="0" cy="0" r="3" fill="#2c0f26" stroke="none"/></g><path d="M84 70 C108 66 120 50 120 28 C112 34 106 28 110 20" stroke-width="1.2" opacity="0.9"/><path d="M70 84 C66 108 50 120 28 120 C34 112 28 106 20 110" stroke-width="1.2" opacity="0.9"/><g transform="translate(124,24) rotate(30)"><path d="M0 0 C-9 -5 -9 -16 0 -18 C9 -16 9 -5 0 0 Z" stroke="#e7b75a" stroke-width="1.1" fill="rgba(231,183,90,0.10)"/><path d="M0 0 L0 -18" stroke-width="0.7" opacity="0.6"/></g><g transform="translate(24,124) rotate(60)"><path d="M0 0 C-9 -5 -9 -16 0 -18 C9 -16 9 -5 0 0 Z" stroke="#e7b75a" stroke-width="1.1" fill="rgba(231,183,90,0.10)"/><path d="M0 0 L0 -18" stroke-width="0.7" opacity="0.6"/></g><path d="M44 16 C54 14 62 18 64 28" stroke-width="1" opacity="0.7"/><path d="M16 44 C14 54 18 62 28 64" stroke-width="1" opacity="0.7"/><circle cx="66" cy="30" r="1.5" fill="#d9a441" stroke="none"/><circle cx="30" cy="66" r="1.5" fill="#d9a441" stroke="none"/><circle cx="124" cy="6" r="1.5" fill="#d9a441" stroke="none"/><circle cx="6" cy="124" r="1.5" fill="#d9a441" stroke="none"/></g></svg></div>
+
+      <div class="content">
+
+        <p class="font-arab text-xl gold-bright fade-soft mb-3" dir="rtl">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1575;&#1604;&#1604;&#1617;&#1607;</p>
+        <div class="flex items-center justify-center gap-3 mb-8 fade-soft">
+          <span class="h-px w-8" style="background:linear-gradient(90deg,transparent,#d9a441);"></span>
+          <span class="gold text-xs tracking-[0.3em] font-body uppercase">au lever du jour</span>
+          <span class="h-px w-8" style="background:linear-gradient(90deg,#d9a441,transparent);"></span>
+        </div>
+
+        <div id="writer" class="leading-relaxed"></div>
+
+        <div class="finale mt-8" id="finale">
+          <svg viewBox="0 0 200 24" class="w-40 mx-auto mb-7" fill="none" stroke="#d9a441" stroke-width="1.4">
+            <path d="M16 12 H82"/><path d="M118 12 H184"/>
+            <path d="M100 4 L108 12 L100 20 L92 12 Z" fill="#d9a441" stroke="none"/>
+            <circle cx="87" cy="12" r="2.2" fill="#d9a441" stroke="none"/>
+            <circle cx="113" cy="12" r="2.2" fill="#d9a441" stroke="none"/>
+          </svg>
+
+          <p class="gold-text mb-1" style="font-family:'Parisienne',cursive; font-size:clamp(1.9rem,8vw,2.4rem);">Si tu acceptes d'&#234;tre</p>
+          <p class="ink-soft mb-9 leading-tight" style="font-family:'Pinyon Script',cursive; font-size:clamp(3rem,13vw,3.75rem);">mon &#233;pouse <span class="heart-beat gold">&#10084;</span></p>
+
+          <div class="answers-stack" id="answers">
+            <button class="btn-yes text-white font-body text-xl tracking-widest py-3 rounded-full transition-transform hover:scale-105 active:scale-95" data-rep="Oui" id="yesBtn">
+              Oui, je le veux
+            </button>
+            <button class="btn-think font-body text-lg tracking-wide py-2.5 rounded-full transition-transform hover:scale-105 active:scale-95" data-rep="Réfléchir">
+              J'ai besoin d'y réfléchir
+            </button>
+            <button class="btn-no font-body text-base tracking-wide py-2 rounded-full transition-transform hover:scale-105 active:scale-95" data-rep="Non">
+              Pas pour le moment
+            </button>
+          </div>
+
+          <!-- réponse OUI -->
+          <div class="hidden mt-8" id="msgYes">
+            <p class="ink mb-3" style="font-family:'Pinyon Script',cursive; font-size:clamp(2.5rem,11vw,3rem);">Alhamdulillah</p>
+            <p class="font-body text-lg ink-soft italic">&#199;a y est, tu es ma prisonni&#232;re &#128514;</p>
+          </div>
+          <!-- réponse RÉFLÉCHIR -->
+          <div class="hidden mt-8" id="msgThink">
+            <p class="ink mb-3" style="font-family:'Pinyon Script',cursive; font-size:clamp(2.2rem,10vw,2.7rem);">R&#233;fl&#233;chis...</p>
+            <p class="font-body text-lg ink-soft italic">mais pas trop moumoute ;)</p>
+          </div>
+          <!-- réponse NON -->
+          <div class="hidden mt-8" id="msgNo">
+            <p class="ink mb-3" style="font-family:'Pinyon Script',cursive; font-size:clamp(2.2rem,10vw,2.7rem);">Petite femme m&#233;chante va &#128514;</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+<script>
+  const paragraphs = [
+    "Avant m\u00eame que ta journ\u00e9e commence, je voulais que ces mots soient les premiers que tu lises.",
+    "\u00c7a ne fait pas longtemps qu'on se parle, mais parfois on sait. Et moi, je sais.",
+    "Toi qui n'aimes pas que je d\u00e9taille trop, je ferai court..",
+    "Tu me plais \u00e9norm\u00e9ment, et je suis press\u00e9 tous les jours d'\u00eatre au soir, pour te retrouver, te parler.. et te d\u00e9couvrir jour apr\u00e8s jour, allant de surprise en surprise..",
+    "J'aimerais vraiment que tu sois celle qui partage ma vie, celle dont je veux la compagnie ici-bas et dans l'au-del\u00e0.. Celle que mes futurs enfants auront la chance d'avoir comme m\u00e8re..",
+    "Je ne suis pas parfait et mes d\u00e9fauts sont nombreux.. mais j'essaierai d'\u00eatre pour toi le meilleur des compagnons.. si bien s\u00fbr.. tu acceptes d'\u00eatre cette femme.."
+  ];
+  const TITLE = "Mouna,";
+  const writer = document.getElementById('writer');
+  const finale = document.getElementById('finale');
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const SPEED = 70, PARA_PAUSE = 1050;
+
+  async function typeInto(el, text, speed) {
+    for (let i = 0; i < text.length; i++) {
+      el.appendChild(document.createTextNode(text[i]));
+      let d = speed + (Math.random() * 28 - 14);
+      if ('.,'.includes(text[i])) d += 200;
+      await sleep(d);
+    }
+  }
+
+  async function run() {
+    await sleep(3200);
+    const h = document.createElement('div');
+    h.className = 'gold-text mb-8 leading-tight';
+    h.style.fontFamily = "'Pinyon Script', cursive";
+    h.style.fontSize = 'clamp(3.5rem, 16vw, 5rem)';
+    writer.appendChild(h);
+    await typeInto(h, TITLE, 150);
+    await sleep(800);
+    for (let i = 0; i < paragraphs.length; i++) {
+      const p = document.createElement('p');
+      p.className = 'gold-text mb-6 leading-snug' + (i === 2 ? ' italic' : '');
+      p.style.fontFamily = "'Parisienne', cursive";
+      p.style.fontSize = 'clamp(1.6rem, 6.5vw, 2rem)';
+      writer.appendChild(p);
+      await typeInto(p, paragraphs[i], SPEED);
+      await sleep(PARA_PAUSE);
+    }
+    await sleep(600);
+    finale.classList.add('show');
+    startPetals();
+  }
+
+  const petalColors = ['#e07ba0', '#eaa9c6', '#b53d68', '#d9a441'];
+  function spawnPetal() {
+    const p = document.createElement('div'); p.className = 'petal';
+    const size = 7 + Math.random()*9;
+    p.style.left = Math.random()*100+'vw'; p.style.width = size+'px'; p.style.height = size*1.3+'px';
+    p.style.background = petalColors[Math.floor(Math.random()*petalColors.length)];
+    p.style.borderRadius = '50% 0 50% 50%';
+    const dur = 6500+Math.random()*5000, drift=(Math.random()-0.5)*220, rot=(Math.random()-0.5)*720;
+    document.body.appendChild(p);
+    p.animate([
+      { transform:'translate(0,0) rotate(0deg)', opacity:0 },
+      { opacity:0.8, offset:0.1 },
+      { transform:'translate('+drift+'px,100vh) rotate('+rot+'deg)', opacity:0 }
+    ], { duration:dur, easing:'ease-in' });
+    setTimeout(()=>p.remove(), dur);
+  }
+  function startPetals() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (let i=0;i<5;i++) setTimeout(spawnPetal, i*320);
+    setInterval(spawnPetal, 780);
+  }
+
+  // ── réponses + envoi mail discret via Formspree ──
+  const FORMSPREE = "https://formspree.io/f/xpqebeav";
+  const msgMap = { "Oui": "msgYes", "Réfléchir": "msgThink", "Non": "msgNo" };
+
+  function sendNotif(rep) {
+    // envoi silencieux ; n'empêche jamais l'affichage du message
+    try {
+      const body = new FormData();
+      body.append("Réponse de Mouna", rep);
+      body.append("_subject", "💍 Mouna a répondu : " + rep);
+      fetch(FORMSPREE, { method: "POST", body, headers: { "Accept": "application/json" } })
+        .catch(() => {});
+    } catch (e) {}
+  }
+
+  function handleAnswer(rep) {
+    sendNotif(rep);
+    document.getElementById('answers').classList.add('hidden');
+    document.getElementById(msgMap[rep]).classList.remove('hidden');
+    if (rep === "Oui") {
+      for (let i=0;i<28;i++) setTimeout(spawnPetal, i*75);
+    }
+  }
+
+  document.querySelectorAll('#answers button').forEach(btn => {
+    btn.addEventListener('click', () => handleAnswer(btn.dataset.rep));
+  });
+
+  run();
+</script>
+</body>
+</html>
